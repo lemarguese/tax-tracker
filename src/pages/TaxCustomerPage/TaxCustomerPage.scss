@@ -1,0 +1,55 @@
+.tax-table {
+  min-width: 860px;
+
+  &__who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__house {
+    font-size: 14px;
+    color: var(--tx-muted);
+    white-space: nowrap;
+  }
+}
+
+.report-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.report-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx-muted);
+  background: var(--tx-surface-2);
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  &--in_progress {
+    color: var(--tx-warn);
+    background: var(--tx-warn-bg);
+  }
+  &--filed {
+    color: var(--tx-info);
+    background: var(--tx-info-bg);
+  }
+  &--accepted {
+    color: var(--tx-ok);
+    background: var(--tx-ok-bg);
+  }
+
+  &--not_started {
+    border-style: dashed;
+    border-color: var(--tx-border);
+  }
+
+  a#{&}:hover {
+    text-decoration: none;
+    border-color: currentColor;
+  }
+}

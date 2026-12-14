@@ -1,0 +1,8 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label { font-weight: 600; font-size: 13px; }
+  &__error { color: red; font-size: 13px; }
+}

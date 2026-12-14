@@ -1,0 +1,5 @@
+// Modal chrome (.modal, .modal__head/body/foot) and form sections (.form-section, .form-grid)
+// are shared and live in styles/primitives.scss. Only the TLC form's own sizing is here.
+.modal__panel.customer-form {
+  max-width: 620px;
+}

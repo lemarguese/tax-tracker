@@ -1,0 +1,39 @@
+.tag-picker {
+  display: grid;
+  gap: 12px;
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__add {
+    display: flex;
+    gap: 8px;
+    max-width: 360px;
+  }
+}
+
+.tag-toggle {
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx-muted);
+  background: var(--tx-surface);
+  border: 1px solid var(--tx-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    color: var(--tx-accent);
+    border-color: var(--tx-accent);
+  }
+  &.is-on {
+    color: #fff;
+    background: var(--tx-accent);
+    border-color: var(--tx-accent);
+  }
+}

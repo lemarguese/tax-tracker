@@ -1,0 +1,163 @@
+.dragger-wrap {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dragger {
+  position: relative;
+  background: var(--tx-surface);
+  border: 1.5px dashed var(--tx-border);
+  border-radius: var(--tx-radius);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+
+  &:hover:not(.is-disabled) {
+    border-color: var(--tx-accent);
+  }
+
+  &.is-over {
+    background: var(--tx-accent-soft);
+    border-color: var(--tx-accent);
+    box-shadow: 0 0 0 3px var(--tx-accent-soft);
+
+    // dim whatever is inside and show a drop hint on top
+    > .dragger__drop,
+    > .dragger__file {
+      opacity: 0.25;
+    }
+
+    &::after {
+      content: "Drop to upload";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--tx-accent);
+      pointer-events: none;
+    }
+  }
+
+  &.is-invalid {
+    border-color: var(--tx-danger);
+  }
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+
+  // visually hidden but still part of the form
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  &__drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 18px 16px;
+    text-align: center;
+    color: var(--tx-muted);
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: var(--tx-radius);
+
+    strong {
+      color: var(--tx-accent);
+    }
+
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tx-accent);
+    background: var(--tx-accent-soft);
+    border-radius: 50%;
+  }
+
+  &__hint {
+    font-size: 12px;
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  &__ext {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tx-accent);
+    background: var(--tx-accent-soft);
+    border-radius: 10px;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    display: block;
+    overflow: hidden;
+    font-weight: 600;
+    color: var(--tx-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  a#{&}__name:hover {
+    color: var(--tx-accent);
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: var(--tx-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+
+    .icon-btn:hover {
+      color: var(--tx-danger);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .dragger__file {
+    flex-wrap: wrap;
+  }
+  .dragger__actions {
+    margin-left: 54px;
+  }
+}

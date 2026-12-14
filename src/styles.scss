@@ -1,0 +1,53 @@
+// Entry stylesheet. Design tokens and shared primitives live in ./styles/,
+// the app shell (sidebar, topbar) in App.scss, and page/component styles next to their components.
+@use "styles/tokens";
+@use "styles/primitives";
+
+/* ---------- base resets ---------- */
+
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------- detail pages (TLC + tax) ---------- */
+
+.detail {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  &__who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      font-size: 18px;
+    }
+  }
+}
+
+/* ---------- table extras ---------- */
+
+.table-wrap > .table { min-width: 860px; }
+
+.table {
+  &__name {
+    font-weight: 600;
+    color: var(--tx-text);
+    text-decoration: none;
+
+    &:hover { color: var(--tx-accent); }
+  }
+
+  &__sub { color: var(--tx-muted); font-size: 13px; }
+  &__foot { padding: 10px 2px; color: var(--tx-muted); font-size: 13px; }
+}
+
+@media (max-width: 860px) {
+  .detail__grid { grid-template-columns: 1fr; }
+}

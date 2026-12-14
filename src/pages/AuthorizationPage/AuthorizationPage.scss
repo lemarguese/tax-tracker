@@ -1,0 +1,304 @@
+// Uses the shared tokens (styles/tokens.scss) and primitives (.input, .field, .btn),
+// so it follows the same palette and light/dark theme as the rest of the app.
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--tx-bg);
+
+  // ---------- Brand side ----------
+  &__brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px clamp(32px, 5vw, 72px);
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(145deg, #5b54f0 0%, #7a4df0 55%, #a855f7 100%);
+
+    // soft decorative circles
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
+
+    &::before {
+      top: -140px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+    }
+
+    &::after {
+      bottom: -110px;
+      left: -90px;
+      width: 320px;
+      height: 320px;
+    }
+
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+  }
+
+  &__name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  &__headline {
+    margin: 0 0 24px;
+    max-width: 14ch;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  &__list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  &__check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+  }
+
+  &__foot {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  // ---------- Form side ----------
+  &__panel {
+    display: grid;
+    place-items: center;
+    padding: 32px 24px;
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px 32px;
+    background: var(--tx-surface);
+    border: 1px solid var(--tx-border);
+    border-radius: 16px;
+    box-shadow: var(--tx-shadow);
+    animation: auth-in 0.25s ease;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  &__sub {
+    margin: 6px 0 24px;
+    color: var(--tx-muted);
+  }
+
+  &__form {
+    display: grid;
+    gap: 16px;
+  }
+
+  // password field with Show/Hide inside
+  &__pw {
+    position: relative;
+
+    .input {
+      padding-right: 64px;
+    }
+  }
+
+  &__toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tx-accent);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--tx-accent-soft);
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  &__check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--tx-muted);
+    cursor: pointer;
+
+    input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--tx-accent);
+    }
+  }
+
+  &__link {
+    padding: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tx-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &--center {
+      justify-self: center;
+    }
+  }
+
+  &__alert {
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tx-danger);
+    background: var(--tx-danger-bg);
+    border-radius: var(--tx-radius-sm);
+  }
+
+  &__submit {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  &__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: auth-spin 0.7s linear infinite;
+  }
+
+  // "check your email" state
+  &__done {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+
+    .auth__sub {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__done-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    font-size: 24px;
+    color: var(--tx-accent);
+    background: var(--tx-accent-soft);
+    border-radius: 50%;
+  }
+}
+
+@keyframes auth-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ---------- Tablet / mobile: brand becomes a compact header ----------
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+
+    &__brand {
+      padding: 20px 24px;
+    }
+
+    &__pitch,
+    &__foot {
+      display: none;
+    }
+
+    &__panel {
+      align-items: start;
+      padding: 24px 16px 40px;
+    }
+
+    &__card {
+      padding: 28px 22px;
+    }
+  }
+}
