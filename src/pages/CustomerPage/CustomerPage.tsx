@@ -5,25 +5,23 @@ import Page from "../../layout/Page/Page.tsx";
 import Empty from "../../components/Empty/Empty.tsx";
 import TagList from "../../components/TagList/TagList.tsx";
 import { getAllTLCCustomers } from "./api/tlc.ts";
+import { useNavigate } from "react-router-dom";
 
 function CustomersPage ({ onAdd }: { onAdd: () => void }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("");
   const [sort, setSort] = useState<SortKey>("newest");
 
+  const navigate = useNavigate();
+
   const [customers, setCustomers] = useState<Customer[]>([]);
 
   useEffect(() => {
     (async () => {
       const response = await getAllTLCCustomers();
-      if (response) setCustomers(response.data);
+      if (response) setCustomers(response);
     })()
-  })
-
-  const allTags = useMemo(
-    () => [...new Set([...PRESET_TAGS, ...customers.flatMap((c) => c.tags)])],
-    [customers]
-  );
+  }, []);
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,6 +34,10 @@ function CustomersPage ({ onAdd }: { onAdd: () => void }) {
         sort === "name" ? a.lastName.localeCompare(b.lastName) : b.createdAt.localeCompare(a.createdAt)
       );
   }, [customers, query, tag, sort]);
+
+  const open = (id: string) => {
+    navigate(`${id}`)
+  };
 
   return (
     <Page actions={<button className="btn btn--primary" onClick={onAdd}>Add customer</button>}
@@ -52,7 +54,7 @@ function CustomersPage ({ onAdd }: { onAdd: () => void }) {
         <select className="input toolbar__select" value={tag} onChange={(e) => setTag(e.target.value)}
                 aria-label="Filter by tag">
           <option value="">All tags</option>
-          {allTags.map((t) => <option key={t}>{t}</option>)}
+          {PRESET_TAGS.map((t) => <option key={t}>{t}</option>)}
         </select>
         <select className="input toolbar__select" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}
                 aria-label="Sort by">
@@ -78,7 +80,7 @@ function CustomersPage ({ onAdd }: { onAdd: () => void }) {
             </thead>
             <tbody>
             {rows.map((c) => (
-              <tr className="table__row" key={c._id} onClick={() => (window.location.hash = `/customers/${c._id}`)}>
+              <tr className="table__row" key={c._id} onClick={() => open(c._id)}>
                 <td>
                   <a className="table__name" href={`/customers/${c._id}`} onClick={(e) => e.stopPropagation()}>
                     {fullName(c)}

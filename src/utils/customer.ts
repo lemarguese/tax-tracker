@@ -9,8 +9,11 @@ export const fmtPhone = (p: string) => {
 };
 
 export const maskLicense = (l: string) => (l ? "••• ••• " + l.replace(/\s/g, "").slice(-3) : "—");
-export const fmtDate = (d: string) =>
-  new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+export const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric"
+});
 
 export const PRESET_TAGS = ["Docs missing", "Needs review", "Ready to file", "Filed", "Refund pending"];
 export const TONE: Record<string, string> = {
@@ -23,7 +26,6 @@ export const TONE: Record<string, string> = {
 export const toneOf = (tag: string) => TONE[tag] ?? "neutral";
 
 export const EMPTY_INPUT: CustomerInput = {
-  _id: '',
   firstName: "",
   lastName: "",
   tlcLicenseNumber: "",

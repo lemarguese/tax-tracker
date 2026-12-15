@@ -1,16 +1,12 @@
 import { REPORT_YEARS, type TaxCustomer, type TaxFormPayload } from "../../../types/tax.ts";
 import { newId } from "../../../utils/tax.ts";
 import type { IPagination } from "../../../types/common.ts";
+import { readError } from "../../../utils/common.ts";
 
 // Set VITE_API_URL (e.g. "https://api.example.com") to talk to the real backend.
 // Without it the app keeps working locally and files become temporary blob URLs.
 
 const API_URL = import.meta.env.VITE_API_URL as string | undefined;
-
-async function readError (res: Response) {
-  const text = await res.text().catch(() => "");
-  return text || `Request failed (${res.status})`;
-}
 
 /**
  * Creates (id = null) or updates (id = "...") a tax customer.

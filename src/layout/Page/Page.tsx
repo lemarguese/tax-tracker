@@ -5,7 +5,7 @@ function Page ({ children, label, description, actions }: {
   children: ReactNode,
   label: string,
   description: string,
-  actions: ReactNode
+  actions?: ReactNode
 }) {
   return <>
     <div className="page-head">

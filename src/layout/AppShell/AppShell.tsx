@@ -12,6 +12,8 @@ import DetailPage from "../../pages/DetailPage/DetailPage.tsx";
 import TaxDetailPage from "../../pages/TaxDetailPage/TaxDetailPage.tsx";
 import CustomerForm from "../../pages/CustomerPage/CustomerForm/CustomerForm.tsx";
 import TaxCustomerForm from "../../pages/TaxCustomerPage/TaxCustomerForm/TaxCustomerForm.tsx";
+import { saveTlcCustomer } from "../../pages/CustomerPage/api/tlc.ts";
+import DashboardPage from "../../pages/DashboardPage/DashboardPage.tsx";
 
 type ModalState = { kind: "tlc" | "tax"; id: string } | null;
 
@@ -77,12 +79,13 @@ export default function AppShell () {
   }, [navOpen]);
 
   // ---- TLC customers
-  const saveTlc = (data: CustomerInput) => {
+  const saveTlc = async (data: CustomerInput) => {
     if (!modal) return;
+    const saved = await saveTlcCustomer(modal.id || null, data);
     if (modal.id) {
       notify("Customer updated");
     } else {
-      navigate(`/customers/${data._id}`);
+      navigate(`/customers/${saved._id}`);
       notify("Customer added");
     }
     setModal(null);
@@ -184,17 +187,12 @@ export default function AppShell () {
       <main className="main">
         <div className="main__inner" key={pathname}>
           <Routes>
-            {/*<Route*/}
-            {/*  index*/}
-            {/*  element={*/}
-            {/*    <DashboardPage*/}
-            {/*      customers={customers}*/}
-            {/*      taxCustomers={taxCustomers}*/}
-            {/*      onAddTlc={() => setModal({ kind: "tlc", id: "" })}*/}
-            {/*      onAddTax={() => setModal({ kind: "tax", id: "" })}*/}
-            {/*    />*/}
-            {/*  }*/}
-            {/*/>*/}
+            <Route
+              index
+              element={
+                <DashboardPage/>
+              }
+            />
 
             <Route
               path="customers"
@@ -203,7 +201,7 @@ export default function AppShell () {
             <Route
               path="customers/:id"
               element={
-                <DetailPage customer={undefined} />
+                <DetailPage onEdit={() => {}}/>
               }
             />
 

@@ -1,19 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./DashboardPage.scss";
-import { type TaxCustomer } from "../../types/tax.ts";
 import { MARITAL_SHORT, TAX_TAGS } from "../../utils/tax.ts";
 import Empty from "../../components/Empty/Empty.tsx";
 import TagList from "../../components/TagList/TagList.tsx";
 import Page from "../../layout/Page/Page.tsx";
 import { fmtDate, fullName, PRESET_TAGS } from "../../utils/customer.ts";
 import type { Customer } from "../../types/customer.ts";
-
-export interface DashboardPageProps {
-  customers: Customer[];
-  taxCustomers: TaxCustomer[];
-  onAddTlc: () => void;
-  onAddTax: () => void;
-}
+import type { TaxCustomer } from "../../types/tax.ts";
+import { getAllTLCCustomers } from "../CustomerPage/api/tlc.ts";
+import { getTaxCustomers } from "../TaxCustomerPage/api/tax.ts";
 
 type Scope = "all" | "tax" | "tlc";
 
@@ -30,8 +25,20 @@ interface Row {
 const ATTENTION = ["Docs missing", "Needs review"];
 const ALL_TAGS = Array.from(new Set([...PRESET_TAGS, ...TAX_TAGS]));
 
-function DashboardPage ({ customers, taxCustomers, onAddTlc, onAddTax }: DashboardPageProps) {
+function DashboardPage () {
   const [scope, setScope] = useState<Scope>("all");
+
+  const [customers,setCustomers] = useState<Customer[]>([]);
+  const [taxCustomers, setTaxCustomers] = useState<TaxCustomer[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const [first, second] = await Promise.all([getAllTLCCustomers(), getTaxCustomers()]);
+      console.log(first, second)
+      setCustomers(first);
+      if (second) setTaxCustomers(second.data)
+    })();
+  }, []);
 
   const rows = useMemo<Row[]>(() => {
     const tlc: Row[] = customers.map((c) => ({
@@ -69,12 +76,6 @@ function DashboardPage ({ customers, taxCustomers, onAddTlc, onAddTax }: Dashboa
     <Page
       label="Dashboard"
       description="Where every customer and return stands right now."
-      actions={
-        <div className='yea'>
-          <button className="btn" onClick={onAddTlc}>Add TLC customer</button>
-          <button className="btn btn--primary" onClick={onAddTax}>Add tax customer</button>
-        </div>
-      }
     >
       <>
         <div className="dash-top">

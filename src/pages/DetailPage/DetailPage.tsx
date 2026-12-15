@@ -3,13 +3,27 @@ import { useEffect, useState } from "react";
 import Empty from "../../components/Empty/Empty.tsx";
 import { fmtPhone, fullName, initials, maskLicense } from "../../utils/customer.ts";
 import TagPicker from "../../components/TagPicker/TagPicker.tsx";
+import { useParams } from "react-router-dom";
+import { getTLCCustomerById } from "./api/customer_detail.ts";
 
-export interface DetailPageProps {
-  customer: Customer | undefined;
+interface CustomerDetailPageProps {
+  onEdit: () => void;
 }
 
-function DetailPage ({ customer }: DetailPageProps) {
-  const onEdit = () => {}
+function DetailPage ({ onEdit }: CustomerDetailPageProps) {
+  const { id } = useParams();
+
+  const [customer, setCustomer] = useState<Customer | undefined>();
+
+  useEffect(() => {
+    if (id) {
+      (async () => {
+        const response = await getTLCCustomerById(id);
+        if (response) setCustomer(response);
+      })()
+    }
+  }, [id]);
+
   const [reveal, setReveal] = useState(false);
 
   useEffect(() => {
@@ -59,14 +73,15 @@ function DetailPage ({ customer }: DetailPageProps) {
         <section className="card">
           <h2 className="card__title">Identification</h2>
           <dl className="kv">
-            <dt>Driver's license</dt>
+            <dt>Driver's TLC license</dt>
             <dd className="table__mono">
               {c.tlcLicenseNumber ? (reveal ? c.tlcLicenseNumber : maskLicense(c.tlcLicenseNumber)) : "—"}
-              {c.tlcLicenseNumber && (
-                <button className="btn btn--small kv__action" onClick={() => setReveal(!reveal)} aria-pressed={reveal}>
-                  {reveal ? "Hide" : "Show"}
-                </button>
-              )}
+            </dd>
+          </dl>
+          <dl className="kv">
+            <dt>Vehicle's FHV license</dt>
+            <dd className="table__mono">
+              {c.fhvLicenseNumber ? (reveal ? c.fhvLicenseNumber : maskLicense(c.fhvLicenseNumber)) : "—"}
             </dd>
           </dl>
         </section>

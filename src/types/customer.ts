@@ -10,7 +10,7 @@ export interface Customer {
   createdAt: string; // YYYY-MM-DD
 }
 
-export type CustomerInput = Omit<Customer, "id" | "createdAt">;
+export type CustomerInput = Omit<Customer, "_id" | "createdAt">;
 export type TextKey = Exclude<keyof CustomerInput, "tags">;
 export type FormErrors = Partial<Record<TextKey, string>>;
 export type SortKey = "newest" | "name";
