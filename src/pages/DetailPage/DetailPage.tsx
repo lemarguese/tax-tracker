@@ -1,7 +1,7 @@
 import type { Customer } from "../../types/customer.ts";
 import { useEffect, useState } from "react";
 import Empty from "../../components/Empty/Empty.tsx";
-import { fmtPhone, fullName, initials, maskLicense } from "../../utils/customer.ts";
+import { fmtPhone, fullName, initials } from "../../utils/customer.ts";
 import TagPicker from "../../components/TagPicker/TagPicker.tsx";
 import { useParams } from "react-router-dom";
 import { getTLCCustomerById } from "./api/customer_detail.ts";
@@ -23,12 +23,6 @@ function DetailPage ({ onEdit }: CustomerDetailPageProps) {
       })()
     }
   }, [id]);
-
-  const [reveal, setReveal] = useState(false);
-
-  useEffect(() => {
-    setReveal(false);
-  }, [customer?._id]);
 
   if (!customer) {
     return (
@@ -75,13 +69,13 @@ function DetailPage ({ onEdit }: CustomerDetailPageProps) {
           <dl className="kv">
             <dt>Driver's TLC license</dt>
             <dd className="table__mono">
-              {c.tlcLicenseNumber ? (reveal ? c.tlcLicenseNumber : maskLicense(c.tlcLicenseNumber)) : "—"}
+              {c.tlcLicenseNumber}
             </dd>
           </dl>
           <dl className="kv">
             <dt>Vehicle's FHV license</dt>
             <dd className="table__mono">
-              {c.fhvLicenseNumber ? (reveal ? c.fhvLicenseNumber : maskLicense(c.fhvLicenseNumber)) : "—"}
+              {c.fhvLicenseNumber}
             </dd>
           </dl>
         </section>

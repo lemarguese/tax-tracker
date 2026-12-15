@@ -3,7 +3,6 @@ import "./TaxDetailPage.scss";
 import { REPORT_YEARS, type DependentRelation, type TaxCustomer } from "../../types/tax.ts";
 import {
   MARITAL_LABELS,
-  maskId,
   MAX_DEPENDENTS,
   RELATION_LABELS,
   TAX_TAGS,
@@ -36,12 +35,6 @@ function TaxDetailPage ({ onEdit, onDelete }: TaxDetailPageProps) {
       })()
     }
   }, [id])
-
-  const [reveal, setReveal] = useState({ dmv: false, doc: false });
-
-  useEffect(() => {
-    setReveal({ dmv: false, doc: false });
-  }, [customer?._id]);
 
   if (!customer) {
     return (
@@ -83,20 +76,6 @@ function TaxDetailPage ({ onEdit, onDelete }: TaxDetailPageProps) {
     };
   });
 
-  const idRow = (label: string, value: string, shown: boolean, toggle: () => void) => (
-    <>
-      <dt>{label}</dt>
-      <dd className="table__mono">
-        {value ? (shown ? value : maskId(value)) : "—"}
-        {value && (
-          <button className="btn btn--small kv__action" onClick={toggle} aria-pressed={shown}>
-            {shown ? "Hide" : "Show"}
-          </button>
-        )}
-      </dd>
-    </>
-  );
-
   return (
     <>
       <a className="back" href="/tax">← Back to tax customers</a>
@@ -132,8 +111,14 @@ function TaxDetailPage ({ onEdit, onDelete }: TaxDetailPageProps) {
         <section className="card">
           <h2 className="card__title">Identification</h2>
           <dl className="kv">
-            {idRow("DMV ID", c.dmvId, reveal.dmv, () => setReveal((r) => ({ ...r, dmv: !r.dmv })))}
-            {idRow("Doc # (back)", c.docNumber, reveal.doc, () => setReveal((r) => ({ ...r, doc: !r.doc })))}
+            <dt>DMV ID</dt>
+            <dd className="table__mono">
+              {c.dmvId}
+            </dd>
+            <dt>Doc # (back)</dt>
+            <dd className="table__mono">
+              {c.docNumber}
+            </dd>
           </dl>
         </section>
 

@@ -1,7 +1,7 @@
 import "./CustomerForm.scss";
 import type { Customer, CustomerInput, FormErrors, TextKey } from "../../../types/customer.ts";
 import { type ChangeEvent, type FormEvent, type InputHTMLAttributes, useEffect, useState } from "react";
-import { EMPTY_INPUT } from "../../../utils/customer.ts";
+import { EMPTY_INPUT, getTlcTagStyle } from "../../../utils/customer.ts";
 import Field from "../../../components/Field/Field.tsx";
 import TagPicker from "../../../components/TagPicker/TagPicker.tsx";
 
@@ -112,7 +112,8 @@ function CustomerForm ({ initial, onSave, onClose }: CustomerFormProps) {
 
           <section className="form-section">
             <h3 className="form-section__title">Tags</h3>
-            <TagPicker value={data.tags} onChange={(tags) => setData((d) => ({ ...d, tags }))}/>
+            <TagPicker value={data.tags} onChange={(tags) => setData((d) => ({ ...d, tags }))}
+                       getColor={getTlcTagStyle}/>
           </section>
         </div>
 

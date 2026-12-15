@@ -12,16 +12,65 @@ export const MAX_DEPENDENTS = 10;
 export const REPORT_ACCEPT = ".pdf,.png,.jpg,.jpeg";
 export const REPORT_MAX_MB = 10;
 
-export const TAX_TAGS = [
-  "Docs missing",
-  "Ready to file",
-  'Review',
-  "Filed",
-  "Extension",
-  "Amended",
-  "Paid",
-  'Not paid'
-];
+export type TaxTagStyle = { bg: string; text: string; border: string };
+
+// Soft background + dark text + slightly darker border: readable (WCAG AA) on light and dark pages.
+const PALETTE = {
+  blue:    { bg: "#dbeafe", text: "#1e40af", border: "#93c5fd" },
+  sky:     { bg: "#e0f2fe", text: "#075985", border: "#7dd3fc" },
+  cyan:    { bg: "#cffafe", text: "#155e75", border: "#67e8f9" },
+  teal:    { bg: "#ccfbf1", text: "#115e59", border: "#5eead4" },
+  green:   { bg: "#dcfce7", text: "#166534", border: "#86efac" },
+  emerald: { bg: "#d1fae5", text: "#065f46", border: "#6ee7b7" },
+  lime:    { bg: "#ecfccb", text: "#3f6212", border: "#bef264" },
+  yellow:  { bg: "#fef9c3", text: "#854d0e", border: "#fde047" },
+  amber:   { bg: "#fef3c7", text: "#92400e", border: "#fcd34d" },
+  orange:  { bg: "#ffedd5", text: "#9a3412", border: "#fdba74" },
+  red:     { bg: "#fee2e2", text: "#991b1b", border: "#fca5a5" },
+  rose:    { bg: "#ffe4e6", text: "#9f1239", border: "#fda4af" },
+  pink:    { bg: "#fce7f3", text: "#9d174d", border: "#f9a8d4" },
+  purple:  { bg: "#f3e8ff", text: "#6b21a8", border: "#d8b4fe" },
+  indigo:  { bg: "#e0e7ff", text: "#3730a3", border: "#a5b4fc" },
+  slate:   { bg: "#e2e8f0", text: "#334155", border: "#cbd5e1" },
+  stone:   { bg: "#e7e5e4", text: "#44403c", border: "#d6d3d1" },
+  // solid fill = highest urgency
+  alert:   { bg: "#b91c1c", text: "#ffffff", border: "#991b1b" },
+} as const satisfies Record<string, TaxTagStyle>;
+
+export const TAX_TAG_COLORS = {
+  // workflow: cool colors = moving along, warm = needs attention
+  "New": PALETTE.blue,
+  "Docs missing": PALETTE.orange,
+  "Waiting on customer": PALETTE.amber,
+  "In progress": PALETTE.indigo,
+  "Review": PALETTE.purple,
+  "Needs signature": PALETTE.pink,
+  "Ready to file": PALETTE.teal,
+  "Filed": PALETTE.cyan,
+  "Accepted": PALETTE.green,
+  "Rejected": PALETTE.red,
+  "Refund pending": PALETTE.lime,
+
+  // payment: green = paid, yellow = partial, rose = unpaid
+  "Paid": PALETTE.emerald,
+  "Partial payment": PALETTE.yellow,
+  "Not paid": PALETTE.rose,
+
+  // situation: muted, so they don't compete with the status tags
+  "Extension": PALETTE.slate,
+  "Amended": PALETTE.stone,
+  "Self-employed": PALETTE.sky,
+  "IRS notice": PALETTE.alert,
+} as const;
+
+export type TaxTag = keyof typeof TAX_TAG_COLORS;
+
+// same shape as before (array of strings, same order)
+export const TAX_TAGS = Object.keys(TAX_TAG_COLORS) as TaxTag[];
+
+// safe lookup: unknown tags (e.g. old ones saved in the database) fall back to grey
+export const getTagStyle = (tag: string): TaxTagStyle =>
+  (TAX_TAG_COLORS as Record<string, TaxTagStyle>)[tag] ?? PALETTE.slate;
 
 export const MARITAL_LABELS: Record<MaritalStatus, string> = {
   single: "Single",

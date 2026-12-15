@@ -1,8 +1,15 @@
 import './Tag.scss';
-import { toneOf } from "../../utils/customer.ts";
+import { getTagColor } from "../../utils/common.ts";
 
 function Tag ({ name }: { name: string }) {
-  return <span className={`tag tag--${toneOf(name)}`}>{name}</span>;
+  const c = getTagColor(name);
+
+  // inline style wins over the old .tag--<tone> classes, so colors match the picker exactly
+  return (
+    <span className="tag" style={{ background: c.bg, color: c.text, border: `1px solid ${c.border}` }}>
+      {name}
+    </span>
+  );
 }
 
 export default Tag;
